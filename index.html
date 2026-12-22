@@ -546,6 +546,17 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&getTok())
 loadAccount(justLoggedIn?"discord_login":"me");
 setInterval(()=>{if(lastData&&document.activeElement.id!=="claimKey"&&!$("accIn").hidden)render(lastData)},60000);
 
+let promo=null;
+window.mue=v=>{
+  promo=v;sessionStorage.setItem("_m",v);
+  const l=PLANS.find(p=>p.id==="lifetime");l.price=7.50;l.note="Accès à vie (-85 %)";
+  fillPlans();
+  const el=document.querySelector('.plan[data-id="lifetime"]');
+  el.querySelector("small").textContent=l.note;el.click();redrawFrames();
+  toast("-85 % débloqué sur le Lifetime");
+};
+{const s=sessionStorage.getItem("_m");if(s)window.mue(s)}
+
 // paiement : la commande est créée sur ton compte AVANT d'aller sur PayPal
 $("pay").addEventListener("click",async e=>{
   e.preventDefault();
@@ -554,7 +565,7 @@ $("pay").addEventListener("click",async e=>{
   if(!t){toast("Connecte-toi avec Discord pour commander");$("acc").scrollIntoView({behavior:"smooth",block:"center"});return}
   const btn=$("pay");btn.classList.add("off");
   try{
-    await call({action:"order_create",access_token:t,plan:sel.id});
+    await call({action:"order_create",access_token:t,plan:sel.id,code:sel.id==="lifetime"?promo:null});
     toast("Commande créée - redirection vers PayPal...");
     location.href=btn.href;
   }catch(err){
@@ -1149,7 +1160,7 @@ function open(){
  box.addEventListener("pointerdown",e=>e.stopPropagation());box.addEventListener("click",e=>e.stopPropagation());x.onclick=close;
  inp.addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Escape")return close();if(e.key!=="Enter")return;
   const v=inp.value.toUpperCase().replace(/[^A-Z]/g,"");
-  if(fnv(v)===2279633262){t.textContent="Tu as vu ce que d'autres ignorent.\nLa nymphe attend sous terre, puis elle sort.\n\nBienvenue.\n\n3301";clearInterval(timer);inp.remove();out.textContent=""}
+  if(fnv(v)===2279633262){t.textContent="Tu as vu ce que d'autres ignorent.\nLa nymphe attend sous terre, puis elle sort.\n\nBienvenue.\n\n3301";clearInterval(timer);inp.remove();out.textContent="";window.mue(v)}
   else out.textContent="Non."});
  let i=0;timer=setInterval(()=>{t.textContent=MSG.slice(0,++i);if(i>=MSG.length)clearInterval(timer)},25);
 }

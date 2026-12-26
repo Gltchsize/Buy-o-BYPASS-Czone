@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CZONE CODE : des skills et une nouvelle interface pour OpenCode</title>
+<meta name="description" content="CZONE CODE est un plugin pour OpenCode. Il ajoute des skills prêts à l'emploi et une nouvelle interface. À partir de 5,98 €.">
+<meta name="theme-color" content="#0a0810">
+<meta property="og:title" content="CZONE CODE, le plugin pour OpenCode">
+<meta property="og:description" content="Des skills prêts à l'emploi et une nouvelle interface.">
+<meta property="og:image" content="https://buyczonebypasskey.vercel.app/landing/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/landing/icon.png">
+<link rel="preload" href="/landing/fonts/jersey.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Jersey;src:url(/landing/fonts/jersey.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Plex;src:url(/landing/fonts/plex.woff2) format("woff2");font-weight:100 700;font-display:swap}
+@font-face{font-family:PlexMono;src:url(/landing/fonts/plexmono.woff2) format("woff2");font-display:swap}
+:root{--bg:#0a0810;--panel:#0d0b14;--box:#171424;--line:#2b2738;--text:#f1eff6;--mut:#aaa5b8;--lime:#b6f20d;--lil:#a78bfa;--px:Jersey,"Courier New",monospace;--sans:Plex,system-ui,sans-serif;--mono:PlexMono,ui-monospace,monospace;--out:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}html{background:var(--bg);color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:90px}
+body{font:400 18px/1.55 var(--sans);color:var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:6px}::selection{background:var(--lime);color:#111}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.in{max-width:1160px;margin:auto;padding:0 24px}
+h1,h2,.px{font-family:var(--px);font-weight:400;text-wrap:balance}
+h2{font-size:clamp(46px,6.6vw,84px);line-height:1}
+.lead{color:var(--mut);max-width:34em;margin-top:16px;text-wrap:pretty}
+.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--box);transition:transform .15s,background .2s}
+.b:hover{background:#221d35}.b:active{transform:translateY(2px)}.b.p{background:var(--lime);border-color:var(--lime);color:#141b00}.b.p:hover{background:#cbff36}
+nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s}nav.on{background:rgba(10,8,16,.92);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:28px;height:68px}nav img{width:34px;height:34px}
+nav .lg{display:flex;align-items:center;gap:10px;font:400 28px var(--px);text-decoration:none;margin-right:auto}
+nav .l{text-decoration:none;color:var(--mut);font-size:16px;padding:10px 0}nav .l:hover{color:var(--text)}nav .b{min-height:44px;padding:0 18px;font-size:16px}nav .b,nav .lg{white-space:nowrap}@media(max-width:420px){nav .in{gap:10px;padding:0 16px}nav .lg{font-size:24px;gap:7px}nav .b{padding:0 14px}}
+@media(max-width:760px){nav .l{display:none}}
+
+/* accueil */
+.hero{position:relative;padding-top:clamp(92px,13vh,128px);text-align:center;overflow:clip}
+#halo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .in{position:relative}
+h1{font-size:clamp(54px,8.6vw,112px);line-height:.84}
+.hero .lead{margin:18px auto 24px;color:#c9c5d4;max-width:29em}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.arch{height:clamp(190px,34vh,340px)}
+.box{position:relative;z-index:2;max-width:760px;margin:auto;background:var(--box);border:1px solid #38334a;border-radius:12px;text-align:left;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.box:focus-within{border-color:#5d5480}
+.box input{width:100%;background:none;border:0;outline:0;padding:20px 18px 26px;font-size:17px}.box input::placeholder{color:#a19cb0}
+.bar{display:flex;align-items:center;gap:18px;padding:0 12px 12px 18px;font-size:15px;font-weight:500}.bar>*{white-space:nowrap}
+.go{margin-left:auto;width:44px;height:44px;border:0;border-radius:9px;background:var(--lime);color:#141b00;display:grid;place-items:center;font-size:20px}
+.think{display:flex;align-items:center;gap:8px;color:var(--mut)}.think input{appearance:none;-webkit-appearance:none;width:64px;padding:0;height:30px;cursor:pointer}
+.think input::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:repeating-linear-gradient(90deg,#6d6780 0 18px,transparent 18px 22px)}.think input::-moz-range-track{height:3px;background:#6d6780}
+.think input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;margin-top:-5.5px}.think input::-moz-range-thumb{width:14px;height:14px;border:0;background:#fff}
+.think b{color:var(--text);min-width:3.2em}
+.menu{position:absolute;left:0;right:0;bottom:calc(100% + 8px);background:#1b1729;border:1px solid #38334a;border-radius:12px;padding:6px;z-index:5;box-shadow:0 24px 60px rgba(0,0,0,.7)}
+.menu button{display:flex;gap:14px;width:100%;min-height:44px;align-items:center;padding:6px 12px;border:0;background:none;border-radius:8px;text-align:left;font-size:15px}.menu button:hover,.menu button.on{background:#2a2440}.menu code{color:var(--lime);font:15px var(--mono);flex:none}.menu span{color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#blob{position:absolute;z-index:3;left:50%;bottom:100%;width:96px;height:44px;margin-left:-48px;border:0;background:none;padding:0;image-rendering:pixelated;transform-origin:50% 100%}
+#blob canvas{width:100%;height:100%;image-rendering:pixelated;display:block}
+#say{position:absolute;z-index:4;left:50%;bottom:calc(100% + 56px);transform:translateX(-50%);background:#fff;color:#16102b;font-weight:600;font-size:15px;padding:8px 14px;border-radius:10px;width:max-content;max-width:300px;line-height:1.3;text-align:center}
+.hero .foot{height:clamp(70px,14vh,150px)}
+@media(max-width:560px){.think{display:none}.arch{height:200px}}
+
+/* interface */
+#interface{position:relative;padding-top:90px}
+.tour{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:56px;margin-top:30px}
+.stick{position:sticky;top:0;height:100vh;display:flex;align-items:center}
+.scr{position:relative;width:100%;aspect-ratio:16/11;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);box-shadow:0 40px 120px rgba(0,0,0,.65)}
+.app{position:absolute;left:0;top:0;width:1120px;height:770px;transform-origin:0 0;display:grid;grid-template-columns:246px 1fr;font-size:14px;font-weight:500;transition:transform .95s var(--out);background:var(--bg)}
+.side{padding:14px 12px;display:flex;flex-direction:column;gap:3px}.main{margin:6px;border:1px solid #1d1a29;border-radius:10px;background:var(--panel);position:relative}
+.it{display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;border-radius:7px;white-space:nowrap}.it .ic{font-size:16px;color:#bbb6c8}.it.ns{background:#171424;font-weight:600;margin-bottom:8px}.it.act{background:#3b3945}.it.s{padding-left:36px;color:#c9c5d4}.it.h{font-weight:600;margin-top:8px}.lab{color:var(--mut);font-size:12.5px;margin:14px 10px 0}.sp{margin-top:auto}
+.zone{border-radius:10px;transition:box-shadow .5s,opacity .5s}.app.f .zone{opacity:.32}.app.f .zone.hi{opacity:1;box-shadow:0 0 0 2px var(--lime)}
+.mb{position:absolute;left:50%;top:372px;width:600px;margin-left:-300px;background:var(--box);border:1px solid #38334a;border-radius:10px;padding:14px}.mb p{color:#a19cb0;height:44px}
+.mb .bar{padding:0;font-size:13.5px;gap:14px;position:relative}.mb .zone{padding:6px 8px;margin:-6px -2px;display:flex;align-items:center;gap:8px}
+#mini{position:absolute;left:50%;top:92px;width:600px;height:280px;margin-left:-300px}
+.mb .mk{position:absolute;left:50%;bottom:100%;width:64px;height:29px;margin-left:-32px;image-rendering:pixelated}
+.steps{padding:30vh 0 34vh}.step{min-height:62vh;display:flex;flex-direction:column;justify-content:center;opacity:.35;transition:opacity .4s}.step.on{opacity:1}
+.step h3{font:400 clamp(32px,3.2vw,44px)/1.08 var(--px)}.step p{color:var(--mut);margin-top:12px}
+@media(max-width:860px){.tour{display:block}.stick{height:auto;top:76px;z-index:4;padding:8px 0;background:var(--bg)}.scr{aspect-ratio:16/12}.steps{padding:12vh 0 30vh}.step{min-height:46vh;justify-content:flex-start;padding-top:24px}}
+
+/* skills */
+.sec{padding:130px 0 0}
+.sk{display:grid;grid-template-columns:1fr 1.15fr;margin-top:40px;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+.sl{border-right:1px solid var(--line);height:460px;display:flex;flex-direction:column}
+.sl label{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:0 18px;color:var(--mut)}.sl label input{background:none;border:0;outline:0;height:56px;flex:1;min-width:0;color:var(--text)}.sl label:focus-within{box-shadow:inset 0 0 0 2px var(--lil)}
+#list{overflow:auto;flex:1;padding:8px;scrollbar-width:thin;scrollbar-color:#3b3650 transparent}
+#list button{display:block;width:100%;text-align:left;border:0;background:none;padding:0 12px;min-height:44px;border-radius:8px;font:16px var(--mono);color:#cbc7d7}#list button:hover{background:#171424}#list button[aria-selected=true]{background:var(--lime);color:#141b00}#list p{padding:14px;color:var(--mut)}
+.sd{padding:36px;display:flex;flex-direction:column}.sd h3{font:400 clamp(36px,4.2vw,56px)/1 var(--px);overflow-wrap:anywhere}.sd p{font-size:20px;margin-top:16px;line-height:1.45}
+.ex{margin-top:auto;background:var(--box);border:1px solid #38334a;border-radius:10px;padding:16px 18px;min-height:86px}.ex b{color:var(--lime);font:17px var(--mono)}
+@media(max-width:860px){.sk{grid-template-columns:1fr}.sl{border-right:0;border-bottom:1px solid var(--line);height:310px}.sd{padding:24px;min-height:330px}.ex{margin-top:28px}}
+
+/* tarifs */
+.pt{margin-top:40px;border-top:1px solid var(--line)}
+.pr{display:grid;grid-template-columns:1.2fr 1.4fr auto auto;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none;position:relative;isolation:isolate}
+.pr::before{content:"";position:absolute;inset:0 -18px;z-index:-1;border-radius:12px;background:var(--box);opacity:0;transition:opacity .2s}.pr:hover::before{opacity:1}
+.pr .px{font-size:clamp(32px,4vw,52px);line-height:1}.pr span:nth-child(2){color:var(--mut)}.pr .v{font-variant-numeric:tabular-nums;text-align:right}
+.pr i{font-style:normal;font-size:14px;font-weight:600;color:#141b00;background:var(--lil);border-radius:6px;padding:3px 9px;margin-left:12px;white-space:nowrap}
+.pr .g{width:44px;height:44px;border-radius:9px;display:grid;place-items:center;background:var(--box);font-size:20px;transition:.2s}.pr:hover .g{background:var(--lime);color:#141b00}
+@media(max-width:700px){.pr{grid-template-columns:1fr auto;gap:4px 14px;padding:18px 0}.pr span:nth-child(2){grid-row:2;grid-column:1}.pr .g{display:none}.pr .v{grid-row:1/3;grid-column:2}}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:56px}.how h3{font-size:20px;font-weight:600}.how p{color:var(--mut);margin-top:6px;font-size:17px}
+@media(max-width:760px){.how{grid-template-columns:1fr;gap:22px}}
+
+/* questions */
+.fq{display:grid;grid-template-columns:1fr 1.5fr;gap:56px}@media(max-width:860px){.fq{grid-template-columns:1fr;gap:26px}}
+details{border-bottom:1px solid var(--line)}summary{list-style:none;cursor:pointer;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:600;font-size:19px}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 30px var(--px);color:var(--lime);transition:rotate .25s}details[open] summary::after{rotate:45deg}details p{color:var(--mut);padding:0 40px 22px 0}
+.end{position:relative;margin-top:140px;text-align:center;overflow:clip;padding:0 0 60px}.end .r{position:relative;height:420px}.end canvas{position:absolute;inset:0;width:100%;height:100%}
+.end .eb{inset:auto;left:50%;bottom:19px;width:120px;height:55px;margin-left:-60px;image-rendering:pixelated}
+.end .in{position:relative;margin-top:-10px}.end h2{margin-bottom:26px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mut);font-size:16px}footer .in{display:flex;gap:10px 26px;flex-wrap:wrap}footer span{margin-right:auto}footer a{padding:4px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></symbol><symbol id="home" viewBox="0 0 24 24"><path d="M4 9h16v10H4zM6 6h12"/></symbol><symbol id="grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol><symbol id="dir" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></symbol><symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/></symbol><symbol id="down" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></symbol>
+</svg>
+<nav id="nav"><div class="in"><a class="lg" href="#top"><img src="/landing/icon.png" alt="" width="34" height="34">CZONE CODE</a><a class="l" href="#interface">Interface</a><a class="l" href="#skills">Skills</a><a class="l" href="#tarifs">Tarifs</a><a class="l" href="#questions">Questions</a><a class="b p" href="/">Prendre ma clé</a></div></nav>
+<main id="top">
+<section class="hero" id="hero"><canvas id="halo" aria-hidden="true"></canvas><div class="in">
+  <h1>Donne un nouveau visage à OpenCode</h1>
+  <p class="lead">CZONE CODE est un plugin pour OpenCode. Il ajoute des skills prêts à l'emploi et une interface toute neuve.</p>
+  <div class="cta"><a class="b p" href="#tarifs">Voir les tarifs</a><a class="b" href="#interface">Découvrir l'interface</a></div>
+  <div class="arch"></div>
+  <form class="box" id="box" autocomplete="off"><div id="say" role="status" hidden></div><button id="blob" type="button" aria-label="Le blob de CZONE CODE"><canvas width="24" height="11"></canvas></button>
+    <label class="sr" for="ask">Essaie la zone de saisie</label><input id="ask" placeholder="Demandez n'importe quoi, / pour les commandes" maxlength="120">
+    <div class="bar"><svg class="ic" style="font-size:20px" aria-hidden="true"><use href="#plus"/></svg><span>Build</span><span class="think"><label for="tk">Think</label><input id="tk" type="range" min="0" max="3" value="0"><b id="tv">Auto</b></span><button class="go" aria-label="Envoyer"><svg class="ic"><use href="#up"/></svg></button></div>
+    <div class="menu" id="menu" hidden></div></form>
+  <div class="foot"></div></div></section>
+
+<section id="interface"><div class="in"><h2>L'interface, pièce par pièce</h2><p class="lead">Tout ce qu'il te faut reste à un clic, sans quitter ta session.</p>
+<div class="tour"><div class="stick"><div class="scr" id="scr" aria-hidden="true"><div class="app" id="app">
+ <div class="side"><div class="it ns"><svg class="ic"><use href="#plus"/></svg>Nouvelle session</div>
+  <div class="zone" data-z="agents"><div class="it"><svg class="ic"><use href="#home"/></svg>Accueil</div><div class="it"><svg class="ic"><use href="#grid"/></svg>Multi Agents</div><div class="it"><svg class="ic"><use href="#clock"/></svg>Automatisations</div></div>
+  <div class="zone" data-z="projets"><div class="lab">Projets</div><div class="it h"><svg class="ic"><use href="#dir"/></svg>mon-site</div><div class="it s act">Refaire le menu</div><div class="it s">Corriger le panier</div><div class="it h"><svg class="ic"><use href="#dir"/></svg>jeu-arene</div><div class="it s">Ajouter les scores</div><div class="it s">Mode duel</div><div class="it h"><svg class="ic"><use href="#dir"/></svg>video-intro</div><div class="it s">@remotion-create</div></div>
+  <div class="it sp"><svg class="ic"><use href="#clock"/></svg>Previous chats</div></div>
+ <div class="main"><canvas id="mini"></canvas><div class="mb"><canvas class="mk" width="24" height="11"></canvas><div class="zone" data-z="saisie" style="display:block"><p>Demandez n'importe quoi, / pour les commandes, @ pour le contexte...</p></div>
+  <div class="bar"><svg class="ic" style="font-size:18px"><use href="#plus"/></svg><span class="zone" data-z="modele">Build <svg class="ic"><use href="#down"/></svg>&nbsp; DeepSeek V4.1 Flash <svg class="ic"><use href="#down"/></svg>&nbsp; <span style="color:var(--mut)">Think</span> Auto</span><span class="zone" data-z="voix" style="margin-left:auto"><svg class="ic" style="font-size:18px"><use href="#mic"/></svg></span><span class="go" style="margin:0;width:32px;height:32px;font-size:16px"><svg class="ic"><use href="#up"/></svg></span></div></div></div>
+ </div></div></div>
+ <div class="steps" id="steps">
+  <div class="step" data-z=""><h3>Une seule fenêtre</h3><p>Tes projets à gauche, ta session au centre. Et un blob qui te tient compagnie.</p></div>
+  <div class="step" data-z="projets"><h3>Tes projets, bien rangés</h3><p>Chaque projet garde ses sessions. Tu reprends là où tu t'étais arrêté.</p></div>
+  <div class="step" data-z="agents"><h3>Multi Agents et Automatisations</h3><p>Deux espaces dédiés, accessibles depuis le menu à tout moment.</p></div>
+  <div class="step" data-z="saisie"><h3>Une barre pour tout faire</h3><p>Tape / pour lancer une commande ou un skill, @ pour donner du contexte.</p></div>
+  <div class="step" data-z="modele"><h3>Le bon modèle, au bon moment</h3><p>Change de mode, de modèle et de niveau de réflexion sans ouvrir les réglages.</p></div>
+  <div class="step" data-z="voix"><h3>Parle, il écrit</h3><p>Le micro est dans la barre, pour dicter ta demande.</p></div>
+ </div></div></div></section>
+
+<section class="sec" id="skills"><div class="in"><h2>Des skills qui connaissent leur métier</h2><p class="lead">Un skill, c'est une méthode toute prête. Tu l'appelles par son nom et l'IA suit les bonnes étapes. En voici quelques-uns.</p>
+<div class="sk"><div class="sl"><label><svg class="ic" aria-hidden="true"><use href="#find"/></svg><span class="sr">Chercher un skill</span><input id="q" type="search" placeholder="design, vidéo, tests..."></label><div id="list" role="listbox" aria-label="Skills"></div></div>
+<div class="sd" aria-live="polite"><h3 id="sn"></h3><p id="st"></p><div class="ex"><b id="sc"></b> <span id="se"></span></div></div></div></div></section>
+
+<section class="sec" id="tarifs"><div class="in"><h2>Une clé, quatre durées</h2><p class="lead">Même contenu pour tout le monde. Tu choisis juste combien de temps.</p>
+<div class="pt"><a class="pr" href="/"><b class="px">3 jours</b><span>Pour tester</span><b class="px v">5,98 €</b><span class="g"><svg class="ic"><use href="#right"/></svg></span></a>
+<a class="pr" href="/"><b class="px">1 semaine</b><span>7 jours d'accès</span><b class="px v">9,98 €</b><span class="g"><svg class="ic"><use href="#right"/></svg></span></a>
+<a class="pr" href="/"><b class="px">1 mois</b><span>30 jours d'accès<i>Populaire</i></span><b class="px v">19,98 €</b><span class="g"><svg class="ic"><use href="#right"/></svg></span></a>
+<a class="pr" href="/"><b class="px">Lifetime</b><span>Accès à vie</span><b class="px v">49,98 €</b><span class="g"><svg class="ic"><use href="#right"/></svg></span></a></div>
+<div class="how"><div><h3>Connecte-toi avec Discord</h3><p>Ton compte sert à commander et à retrouver ta clé.</p></div><div><h3>Paie avec PayPal</h3><p>Le montant est déjà rempli. Écris ton pseudo Discord dans la note.</p></div><div><h3>Récupère ta clé et le setup</h3><p>Ils apparaissent dans ton dashboard une fois le paiement vérifié.</p></div></div></div></section>
+
+<section class="sec" id="questions"><div class="in fq"><h2>Questions</h2><div>
+<details open><summary>C'est quoi, exactement ?</summary><p>Un plugin pour OpenCode. Il lui ajoute des skills et remplace son interface par celle que tu vois sur cette page.</p></details>
+<details><summary>Ça marche sur quoi ?</summary><p>L'installeur est pour Windows : CZONE-Setup.exe, à télécharger depuis ton dashboard.</p></details>
+<details><summary>Quand est-ce que je reçois ma clé ?</summary><p>Après la vérification de ton paiement. Elle s'affiche dans ton dashboard, avec le temps qu'il lui reste.</p></details>
+<details><summary>Je n'ai pas Discord, c'est possible ?</summary><p>Non, il faut un compte Discord pour passer commande et retrouver sa clé.</p></details>
+<details><summary>C'est un produit officiel d'OpenCode ?</summary><p>Non. CZONE CODE est un projet indépendant, non affilié à OpenCode.</p></details>
+</div></div></section>
+
+<section class="end"><div class="r"><canvas id="halo2" aria-hidden="true"></canvas><canvas class="eb" width="24" height="11" aria-hidden="true"></canvas></div><div class="in"><h2>Le blob t'attend</h2><div class="cta"><a class="b p" href="/">Prendre ma clé</a><a class="b" href="https://discord.gg/czoneontop" target="_blank" rel="noopener">Rejoindre le Discord</a></div></div></section>
+</main>
+<footer><div class="in"><span>CZONE CODE. Projet non affilié à OpenCode.</span><a href="/">Acheter</a><a href="https://discord.gg/czoneontop" target="_blank" rel="noopener">Discord</a></div></footer>
+<script>
+const $=i=>document.getElementById(i),CALM=matchMedia("(prefers-reduced-motion:reduce)").matches,R=Math.random;
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),plain=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+addEventListener("scroll",()=>$("nav").classList.toggle("on",scrollY>30),{passive:true});
+// ====== SKILLS (exemples) ======
+const SK=[["ui-ux-pro-max","Styles, palettes, typographies et règles d'interface, pour des pages qui ont de l'allure.","fais une page d'accueil pour mon jeu"],["apple-design","Relit ton interface avec les règles de design d'Apple et corrige ce qui cloche.","améliore cet écran de réglages"],["remotion-create","Crée une vidéo avec du code, grâce à Remotion.","fais une intro de 10 secondes"],["banner-design","Des bannières pour les réseaux, les pubs ou un site, avec plusieurs pistes.","une bannière pour mon Discord"],["short-editing","Monte tes vidéos verticales : coupes, sous-titres, accroche.","monte ce clip en short"],["accessibility","Vérifie qu'une interface est utilisable par tout le monde, selon WCAG 2.2.","vérifie ma page de paiement"],["codebase-onboarding","Analyse un projet que tu ne connais pas et t'en fait le guide.","explique-moi ce dépôt"],["tdd-workflow","Écrit les tests d'abord, le code ensuite.","ajoute un code promo au panier"],["e2e-testing","Teste ton site de bout en bout, comme un vrai visiteur.","teste la connexion"],["security-review","Passe ton code en revue pour trouver les failles.","relis ma page de connexion"],["api-design","Des API propres : noms, codes de réponse, pagination, versions.","dessine l'API de mes commandes"],["database-migrations","Modifie ta base de données sans rien casser.","ajoute une colonne à mes clients"],["docker-patterns","Met ton projet dans des conteneurs bien réglés.","prépare un Dockerfile"],["seo","Aide ton site à être trouvé sur les moteurs de recherche.","audite ma page d'accueil"],["deep-research","Cherche dans plusieurs sources et rend un rapport avec ses références.","compare les moteurs de jeu 2D"],["article-writing","Écrit des articles et des guides dans ton style.","un guide pour mes joueurs"]];
+let cur=0,ty=0;
+function show(i,type=true){cur=i;const[n,t,e]=SK[i];$("sn").textContent=n;$("st").textContent=t;$("sc").textContent="/"+n;clearInterval(ty);if(CALM||!type)$("se").textContent=e;else{let k=0;ty=setInterval(()=>{$("se").textContent=e.slice(0,++k);if(k>=e.length)clearInterval(ty)},26)}
+ document.querySelectorAll("#list button").forEach(b=>b.setAttribute("aria-selected",+b.dataset.i===i))}
+function fill(){const q=plain($("q").value.trim()),L=SK.map((s,i)=>[s,i]).filter(([s])=>plain(s.join(" ")).includes(q));$("list").innerHTML=L.map(([s,i])=>`<button type="button" role="option" data-i="${i}" aria-selected="${i===cur}">${s[0]}</button>`).join("")||"<p>Pas dans ces exemples. Demande sur le Discord.</p>";if(L.length&&!L.some(([,i])=>i===cur))show(L[0][1])}
+$("q").oninput=fill;$("list").onclick=e=>{const b=e.target.closest("button");if(b)show(+b.dataset.i)};
+$("list").onkeydown=e=>{const d={ArrowDown:"nextElementSibling",ArrowUp:"previousElementSibling"}[e.key],n=d&&e.target[d];if(n){e.preventDefault();n.focus();show(+n.dataset.i)}};fill();show(0,false);
+// ====== BLOB PIXEL ======
+const SP=[".....................l..","......llll#####.........","....lllww########.......","....lllw#########.......","...#ll###########.......","..################......","..################......","..################......",".####################...",".#######################",".dddd.dddddd.ddddd......"];
+const COL={"#":"#b6f20d",l:"#dcff6a",w:"#fff",d:"#86b300"};
+function drawBlob(c,lx,bl){const x=c.getContext("2d");x.clearRect(0,0,24,11);SP.forEach((r,y)=>[...r].forEach((k,i)=>{if(COL[k]){x.fillStyle=COL[k];x.fillRect(i,y,1,1)}}));x.fillStyle="#141b00";const h=bl?1:2,y=bl?5:4;x.fillRect(6+lx,y,2,h);x.fillRect(13+lx,y,2,h)}
+const B=$("blob"),bc=B.firstElementChild,mk=document.querySelector(".mk"),eb=document.querySelector(".eb");let bx=0,by=0,vy=0,sq=0,sv=0,look=0,blink=0,bt=2,gone=0,bits=[],pokes=0,want=0;
+const LINES=["Blop !","Hé, doucement !","Encore ?","Je travaille, moi.","Tu tapes / et je te montre les skills."];
+let sh;const say=(t,ms=2600)=>{const s=$("say");s.textContent=t;s.hidden=false;clearTimeout(sh);sh=setTimeout(()=>s.hidden=true,ms)};
+const jump=v=>{if(by===0){vy=v;sv=-3}};
+B.onclick=()=>{pokes++;if(pokes%6===0){gone=1.3;for(let i=0;i<34;i++)bits.push({x:bx,y:-14,vx:(R()-.5)*620,vy:-120-R()*420,s:4+(R()*2|0)*2,a:0});say("Splat.",1200)}else{jump(420+pokes%3*90);say(LINES[pokes%LINES.length])}};
+addEventListener("pointermove",e=>{const r=$("box").getBoundingClientRect();look=Math.max(-1,Math.min(1,Math.round((e.clientX-(r.left+r.width/2+bx))/140)));want=Math.max(-.42,Math.min(.42,(e.clientX-r.left-r.width/2)/r.width))},{passive:true});
+// ====== BARRE DE DÉMO ======
+const ask=$("ask"),menu=$("menu");let mi=0;
+function sug(){const v=ask.value;if(v[0]!=="/"||v.includes(" ")){menu.hidden=true;return}const L=SK.filter(s=>s[0].includes(v.slice(1).toLowerCase())).slice(0,5);menu.hidden=!L.length;mi=Math.min(mi,L.length-1);menu.innerHTML=L.map((s,i)=>`<button type="button" tabindex="-1" class="${i===mi?"on":""}" data-n="${s[0]}"><code>/${s[0]}</code><span>${esc(s[1])}</span></button>`).join("")}
+const take=n=>{const s=SK.find(s=>s[0]===n);ask.value=`/${n} ${s[2]}`;menu.hidden=true;ask.focus();jump(330)};
+ask.oninput=()=>{mi=0;sug();if(R()<.3)jump(160)};ask.onblur=()=>setTimeout(()=>menu.hidden=true,150);menu.onpointerdown=e=>{const b=e.target.closest("button");if(b){e.preventDefault();take(b.dataset.n)}};
+ask.onkeydown=e=>{if(menu.hidden)return;const L=menu.children;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();mi=(mi+(e.key==="ArrowDown"?1:-1)+L.length)%L.length;sug()}else if(e.key==="Enter"||e.key==="Tab"){e.preventDefault();take(L[mi].dataset.n)}else if(e.key==="Escape")menu.hidden=true};
+$("box").onsubmit=e=>{e.preventDefault();jump(620);say(ask.value.trim()?"Ici, c'est une démo. Avec ta clé, je m'y mets pour de vrai !":"Écris quelque chose d'abord.",4200);boost=1};
+$("tk").oninput=e=>$("tv").textContent=["Auto","Léger","Moyen","Max"][e.target.value];
+// ====== HALO DE POINTS (WebGL) ======
+let boost=0;const XMAS=new Date().getMonth()===11;
+function halo(cv,geom){const g=cv.getContext("webgl",{antialias:false,alpha:true,premultipliedAlpha:true});if(!g)return null;
+ const P=[],put=(x,y,s,c,a,k)=>{const t=R()*6.283,d=1.4+R()*2;P.push(x,y,s,c[0],c[1],c[2],a,k,Math.cos(t)*d,Math.sin(t)*d*.8+.5)},G=.0262,rnd=L=>L[R()*L.length|0];
+ const GRN=[[.08,.25,.13],[.1,.35,.18],[.16,.5,.26],[.22,.6,.32]],HOT=[[.86,.16,.24],[.95,.38,.42],[1,.85,.55],[.6,.83,1],[1,1,1]],LIM=[[.38,.52,.02],[.71,.95,.05],[.86,1,.42]],LIL=[[.36,.27,.68],[.65,.55,.98]];
+ const blobs=Array.from({length:17},(_,i)=>[(i+.5)/17*Math.PI+(R()-.5)*.1,1.06+R()*.12,rnd(HOT)]);
+ for(let j=0;j<53;j++)for(let i=-48;i<=48;i++){const x=(i+(j%2)/2)*G,y=j*G*.9,r=Math.hypot(x,y),a=Math.atan2(y,x);if(r>1.21||r<.5)continue;
+  if(r<1){const f=(r-.5)/.5;if(r<.54){put(x,y,.62,[.8,.79,.85],.95,0);continue}if(r<.66){put(x,y,.2+.22*f,[.62,.6,.68],.7,0);continue}const e=Math.min(1,(r-.64)/.16),w=.62+.38*e+(r>.94?.3:0);put(x,y,.46+.46*e,[w*.95,w*.94,w],1,0)}
+  else{let c=null;if(XMAS){c=rnd(GRN);for(const b of blobs)if(Math.hypot(r-b[1],(a-b[0])*r)<.036+.02*Math.sin(b[0]*9))c=b[2].map(v=>v*(.75+R()*.35));if(R()<.035)c=rnd(HOT)}else c=Math.sin(a*3+r*9)>.2?rnd(LIM):rnd(LIL);if(r>1.16&&R()<.45)continue;put(x,y,1.12,c,1,1)}}
+ for(let i=0;i<2300;i++){const a=R()*Math.PI,r=1.24+Math.pow(R(),1.25)*.95;put(Math.cos(a)*r,Math.sin(a)*r,.25+R()*.55*(r-.9),[.45,.43,.52],.55*(1-(r-1.2)/1.15),2)}
+ const s=(t,c)=>{const o=g.createShader(t);g.shaderSource(o,c);g.compileShader(o);return o},p=g.createProgram();
+ g.attachShader(p,s(g.VERTEX_SHADER,`attribute vec3 a;attribute vec4 c;attribute vec3 d;uniform vec2 V,C,M;uniform float Rr,T,I,O,D,K;varying vec4 v;void main(){vec2 p=a.xy;float r=length(p),an=atan(p.y,p.x);float t=clamp(I*1.7-an*.22-r*.12,0.,1.);t=1.-pow(1.-t,3.);vec2 q=mix(d.yz*1.3,p,t);q+=normalize(p)*(.012*sin(T*1.6+r*9.-an*2.)*step(.5,d.x)+K*.09*sin(r*14.-T*9.)*exp(-abs(r-.8)*2.));q+=d.yz*O*O*.9+vec2(0.,O*.25);
+ if(d.x>1.5){float w=T*.03;q=vec2(q.x*cos(w)-q.y*sin(w)*.12,q.y+q.x*sin(w)*.05);}
+ vec2 s=C+q*Rr*vec2(1.,-1.);vec2 m=s-M;float l=length(m)+.01;float f=smoothstep(110.,0.,l);s+=m/l*f*34.;float tw=d.x>.5&&d.x<1.5?.82+.18*sin(T*2.2+an*13.+r*30.):1.;gl_Position=vec4(s.x/V.x*2.-1.,1.-s.y/V.y*2.,0.,1.);gl_PointSize=max(1.,a.z*Rr*.0262*D*(1.+f*.5));v=vec4(c.rgb*tw,c.a*t*(1.-O*.8));}`));
+ g.attachShader(p,s(g.FRAGMENT_SHADER,"precision mediump float;varying vec4 v;void main(){float d=length(gl_PointCoord-.5);float a=v.a*(1.-smoothstep(.40,.5,d));gl_FragColor=vec4(v.rgb*a,a);}"));g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))return null;g.useProgram(p);
+ g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array(P),g.STATIC_DRAW);[["a",3,0],["c",4,3],["d",3,7]].forEach(([n,z,o])=>{const l=g.getAttribLocation(p,n);g.enableVertexAttribArray(l);g.vertexAttribPointer(l,z,g.FLOAT,false,40,o*4)});g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);
+ const U=n=>g.getUniformLocation(p,n),u={V:U("V"),C:U("C"),M:U("M"),R:U("Rr"),T:U("T"),I:U("I"),O:U("O"),D:U("D"),K:U("K")},n=P.length/10;let W=0,H=0,D=1;
+ return(T,I,O,mx,my,K)=>{const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(devicePixelRatio||1,2);if(w!==W||h!==H||d!==D){W=w;H=h;D=d;cv.width=w*d;cv.height=h*d;g.viewport(0,0,cv.width,cv.height)}const q=geom(w,h);g.uniform2f(u.V,w,h);g.uniform2f(u.C,q[0],q[1]);g.uniform2f(u.M,mx,my);g.uniform1f(u.R,q[2]);g.uniform1f(u.T,T);g.uniform1f(u.I,I);g.uniform1f(u.O,O);g.uniform1f(u.D,d);g.uniform1f(u.K,K);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.drawArrays(g.POINTS,0,n)}}
+const top_=()=>{let y=0,e=$("box");while(e&&e!==$("hero")){y+=e.offsetTop;e=e.offsetParent}return y};
+const h1=halo($("halo"),(w)=>[w/2,top_(),Math.min(w*.4,document.querySelector(".arch").offsetHeight*.8)]),h2=halo($("halo2"),(w,h)=>[w/2,h-20,Math.min(w*.42,h*.62)]),h3=halo($("mini"),(w,h)=>[w/2,h,h*.72]);
+let mx=-999,my=-999;addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY},{passive:true});document.addEventListener("pointerleave",()=>mx=my=-999);
+const vis=new Map(),io=new IntersectionObserver(E=>E.forEach(e=>vis.set(e.target.id,e.isIntersecting)));["halo","halo2","mini"].forEach(i=>io.observe($(i)));
+// gouttes
+const spl=document.createElement("canvas");spl.style.cssText="position:absolute;left:0;right:0;bottom:0;width:100%;height:320px;transform:translateY(-100%);top:0;pointer-events:none;z-index:3";$("box").append(spl);
+// ====== VISITE GUIDÉE ======
+const steps=[...document.querySelectorAll(".step")],app=$("app");let st=-1;
+function tour(){const m=innerHeight*(innerWidth<=860?.62:.5);let k=0;steps.forEach((s,i)=>{if(s.getBoundingClientRect().top<m)k=i});if(k!==st){st=k;steps.forEach((s,i)=>s.classList.toggle("on",i===k));focusOn()}}
+function focusOn(){const z=steps[Math.max(0,st)].dataset.z,W=$("scr").clientWidth,H=$("scr").clientHeight,b=Math.max(W/1120,H/770);let s=b,x=(W-1120*b)/2,y=0;document.querySelectorAll(".zone").forEach(e=>e.classList.toggle("hi",e.dataset.z===z));app.classList.toggle("f",!!z);
+ if(z){const e=document.querySelector(`[data-z="${z}"].zone`);let l=0,t=0,n=e;while(n&&n!==app){l+=n.offsetLeft;t+=n.offsetTop;n=n.offsetParent}const w=e.offsetWidth,h=e.offsetHeight;s=Math.min(b*2.5,Math.max(b*1.15,Math.min(W*.72/w,H*.62/h)));x=Math.min(0,Math.max(W-1120*s,W/2-(l+w/2)*s));y=Math.min(0,Math.max(H-770*s,H/2-(t+h/2)*s))}
+ app.style.transform=`translate(${x}px,${y}px) scale(${s})`}
+addEventListener("scroll",tour,{passive:true});addEventListener("resize",()=>{st=-1;tour()});tour();
+// ====== BOUCLE ======
+let t0=performance.now(),lt=t0,i2=0;
+function frame(n){const dt=Math.min(.04,(n-lt)/1000);lt=n;const T=n/1000,I=CALM?1:Math.min(1,(n-t0)/1900);boost*=Math.pow(.12,dt);
+ if(!document.hidden){if(vis.get("halo")&&h1){const r=$("halo").getBoundingClientRect();h1(T,I,CALM?0:Math.max(0,Math.min(1,(scrollY-60)/(innerHeight*.95))),mx-r.left,my-r.top,boost)}
+  if(vis.get("halo2")&&h2){i2=CALM?1:Math.min(1,i2+dt*.6);const r=$("halo2").getBoundingClientRect();h2(T,i2,0,mx-r.left,my-r.top,0)}if(vis.get("mini")&&h3)h3(T,1,0,-999,-999,0);
+  // physique du blob
+  bt-=dt;if(bt<-.13)bt=1.5+R()*3;const W=$("box").offsetWidth;if(gone>0){gone-=dt;if(gone<=0){sq=.7;sv=0}}else if(!CALM){const tx=want*W;if(Math.abs(tx-bx)>70&&by===0&&R()<.03){vy=260;sv=-3}if(by<0||vy)bx+=(tx-bx)*Math.min(1,dt*4)}
+  vy-=1500*dt;by-=vy*dt;if(by>=0){if(vy<-120)sv+=-vy*.012;by=0;vy=0}sv+=(-sq*210-sv*12)*dt;sq+=sv*dt;const q=Math.max(-.4,Math.min(.6,sq));B.style.transform=`translate(${bx}px,${by}px) scale(${1+q*.5},${1-q*.7+Math.sin(T*3)*.02})`;B.style.opacity=gone>0?0:1;$("say").style.marginLeft=bx+"px";drawBlob(bc,look,bt<0);drawBlob(mk,0,bt<0);drawBlob(eb,look,bt<0);
+  if(bits.length||spl.d){const x=spl.getContext("2d"),w=spl.clientWidth;if(spl.width!==w){spl.width=w;spl.height=320}x.clearRect(0,0,w,320);spl.d=bits.length;x.fillStyle="#b6f20d";bits=bits.filter(b=>{b.a+=dt;b.vy+=1300*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.y>-b.s){b.y=-b.s;b.vx=b.vy=0}if(gone>0&&gone<.45)b.x+=(bx-b.x)*.18;x.fillRect((w/2+b.x)/2*2|0,320+b.y,b.s,b.s);return gone>0})}}
+ CALM?setTimeout(()=>requestAnimationFrame(frame),200):requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
